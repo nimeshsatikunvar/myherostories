@@ -54,6 +54,7 @@ class Admin {
     public function register_settings() {
         register_setting('rtff_resume_options', 'rtff_api_enabled');
         register_setting('rtff_resume_options', 'rtff_api_key');
+        register_setting('rtff_resume_options', 'rtff_adsense_code');
     }
 
     public function enqueue_admin_scripts($hook) {
@@ -201,6 +202,13 @@ class Admin {
                         <td>
                             <input type="text" name="rtff_api_key" value="<?php echo esc_attr(get_option('rtff_api_key')); ?>" class="regular-text" />
                             <p class="description">Secret key required for API access (Header: X-RTFF-API-Key).</p>
+                        </td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row">AdSense Code</th>
+                        <td>
+                            <textarea name="rtff_adsense_code" rows="5" class="large-text code"><?php echo esc_textarea(get_option('rtff_adsense_code')); ?></textarea>
+                            <p class="description">Paste your Google AdSense code here. It will be injected above and below the results.</p>
                         </td>
                     </tr>
                 </table>
